@@ -1,0 +1,12 @@
+# Apache — racine web = serveur/public (copié ici par « npm run build »)
+RewriteEngine On
+
+# 1. L'API
+RewriteRule ^api/ api.php [QSA,L]
+
+# 2. Fichier existant (assets du build) : servi tel quel
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# 3. Tout le reste → index.html (Vue Router prend le relais dans le navigateur)
+RewriteRule ^ index.html [L]

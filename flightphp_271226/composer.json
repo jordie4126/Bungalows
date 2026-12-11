@@ -1,0 +1,12 @@
+{
+    "name": "pharmacie/gestion",
+    "description": "Socle d'authentification de l'application de gestion de pharmacie",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "flightphp/core": "^3.15"
+    },
+    "autoload": {
+        "files": ["src/bootstrap.php"]
+    }
+}

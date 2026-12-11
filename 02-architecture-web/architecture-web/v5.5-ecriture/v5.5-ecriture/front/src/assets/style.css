@@ -1,0 +1,77 @@
+/* Même feuille de style que les versions précédentes */
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #f2f4f7;
+    color: #0c101f;
+}
+header {
+    background: #222e76;
+    color: #fff;
+    padding: 1.2rem 2rem;
+}
+header h1 { margin: 0; font-size: 1.5rem; }
+header p  { margin: .3rem 0 0; opacity: .8; font-size: .9rem; }
+
+.liste {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.2rem;
+    padding: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 1.2rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,.08);
+}
+.card h2 { margin: 0 0 .5rem; font-size: 1.15rem; color: #222e76; }
+.card p  { margin: 0 0 1rem; font-size: .95rem; line-height: 1.4; }
+.badge {
+    display: inline-block;
+    background: #76b729;
+    color: #fff;
+    border-radius: 999px;
+    padding: .15rem .7rem;
+    font-size: .8rem;
+    font-weight: bold;
+}
+.message { padding: 2rem; text-align: center; color: #6e7385; }
+
+/* Boutons de filtre (depuis la V4) */
+.filtres { display: flex; gap: .5rem; padding: 1.5rem 2rem 0; max-width: 1100px; margin: 0 auto; }
+.filtres button {
+    border: 1px solid #222e76; background: #fff; color: #222e76;
+    border-radius: 999px; padding: .3rem 1rem; cursor: pointer;
+}
+.filtres button.actif { background: #222e76; color: #fff; }
+
+/* Ajouts V5.3 : liens et page détail */
+header h1 a { color: inherit; text-decoration: none; }
+.lien { display: block; margin-top: .9rem; color: #222e76; font-size: .9rem; font-weight: bold; text-decoration: none; }
+.lien:hover { text-decoration: underline; }
+.detail { max-width: 700px; margin: 0 auto; padding: 2rem; }
+.detail .card h2 { margin-top: .8rem; font-size: 1.6rem; }
+.retour { display: inline-block; margin-bottom: 1rem; color: #222e76; text-decoration: none; }
+.meta { color: #6e7385; font-size: .85rem; }
+
+/* Ajouts V5.5 : en-tête, formulaire, boutons */
+.entete { display: flex; justify-content: space-between; align-items: center; }
+.ajouter { color: #fff; border: 1px solid #fff; border-radius: 999px; padding: .35rem 1rem; text-decoration: none; }
+.ajouter:hover { background: #fff; color: #222e76; }
+.formulaire { display: flex; flex-direction: column; gap: 1rem; background: #fff; padding: 1.5rem; border-radius: 10px; }
+.formulaire label { display: flex; flex-direction: column; gap: .3rem; font-weight: bold; color: #222e76; }
+.formulaire input, .formulaire textarea, .formulaire select {
+    font: inherit; font-weight: normal; padding: .5rem; border: 1px solid #c9cbce; border-radius: 6px;
+}
+.formulaire small { color: #c0392b; font-weight: normal; }
+.formulaire button, button.danger {
+    align-self: flex-start; font: inherit; padding: .5rem 1.2rem; border-radius: 999px; cursor: pointer;
+    border: 1px solid #222e76; background: #222e76; color: #fff;
+}
+.formulaire button:disabled { opacity: .6; cursor: wait; }
+button.danger { background: #fff; color: #c0392b; border-color: #c0392b; margin-top: .5rem; }
+.alerte { background: #fdecea; color: #c0392b; padding: .7rem 1rem; border-radius: 6px; }
