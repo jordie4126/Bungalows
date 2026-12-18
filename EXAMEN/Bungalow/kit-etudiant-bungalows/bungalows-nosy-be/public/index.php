@@ -86,9 +86,24 @@ Flight::route('POST /devis', function (): void {
         }
 
         if ($erreurs === []) {
+            $devis = $tarification->calculerDevis(
+                $db,
+                (int) $bungalow['prix_base'],
+                $d['arrivee'],
+                $d['depart'],
+                $d['adultes'],
+                $d['email'],
+                $jour
+            );
             $lignes = [
                 ['Résultat', 'Demande acceptable'],
-                ['Nombre de nuits', count($nuits) . ' nuits'],
+                ['Nombre de nuits', $devis['nuits'] . ' nuits'],
+                ['Sous-total', $devis['sous_total']],
+                ['Remise ' . strtolower($devis['remise_type']) . ' (' . $devis['remise_pourcentage'] . ' %)', $devis['remise']],
+                ['Net', $devis['net']],
+                ['Taxe de séjour (payée sur place)', $devis['taxe']],
+                ['Total', $devis['total']],
+                ['Acompte à verser', $devis['acompte']],
             ];
         }
     }
