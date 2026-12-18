@@ -7,6 +7,8 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\DemandeValidation;
 use Bungalows\Disponibilite;
+use Bungalows\Dates;
+use Bungalows\Tarification;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -66,10 +68,28 @@ Flight::route('POST /devis', function (): void {
     $validation = new DemandeValidation();
     $erreurs = $validation->valider($d, $bungalow, $jour);
 
+    $detail = [];
+    $lignes = [];
     if ($erreurs === []) {
+        $tarification = new Tarification();
+        $nuits = Dates::nuits($d['arrivee'], $d['depart']);
+        $detail = $tarification->detailNuits((int) $bungalow['prix_base'], $d['arrivee'], $d['depart']);
+
+        $minimum = $tarification->minimumNuits($d['arrivee'], $d['depart']);
+        if (count($nuits) < $minimum) {
+            $erreurs[] = "Ce séjour exige au moins $minimum nuits.";
+        }
+
         $disponibilite = new Disponibilite();
         if (!$disponibilite->estLibre($db, $d['id_bungalow'], $d['arrivee'], $d['depart'])) {
             $erreurs[] = 'Le bungalow est occupé ou fermé sur cette période.';
+        }
+
+        if ($erreurs === []) {
+            $lignes = [
+                ['Résultat', 'Demande acceptable'],
+                ['Nombre de nuits', count($nuits) . ' nuits'],
+            ];
         }
     }
 
@@ -79,8 +99,8 @@ Flight::route('POST /devis', function (): void {
         'saisie' => $d,
         'resultat' => [
             'erreurs' => $erreurs,
-            'lignes' => $erreurs === [] ? [['Résultat', 'Demande acceptable']] : [],
-            'detail' => [],
+            'lignes' => $lignes,
+            'detail' => $detail,
             'reservable' => $erreurs === [] && $bungalow !== null,
         ],
     ]);

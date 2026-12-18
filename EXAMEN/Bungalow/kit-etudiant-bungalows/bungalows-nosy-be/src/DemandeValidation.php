@@ -19,7 +19,7 @@ final class DemandeValidation
         $depart = Dates::lire((string) ($demande['depart'] ?? ''));
 
         if ($arrivee === null || $depart === null) {
-            return array_values(array_unique(array_merge(['La date d’arrivée ou de départ est invalide.'], $erreurs)));
+            return ['La date d’arrivée ou de départ est invalide.'];
         }
 
         $arriveeTexte = $arrivee->format('Y-m-d');
