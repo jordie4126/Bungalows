@@ -26,7 +26,7 @@
 - [x] [N1] Implémenter la déconnexion.
 - [x] [N1] Gérer les erreurs d'authentification (sans détail technique).
 - [ ] [N3] Réinitialisation du mot de passe par e-mail.
-
+  
 ### 2. Rôles et autorisation
 - [ ] [N1] Rédiger le tableau des droits des 4 rôles (Visiteur, Utilisateur, Gestionnaire, Administrateur).
 - [ ] [N1] Vérifier les droits côté serveur sur chaque route.
