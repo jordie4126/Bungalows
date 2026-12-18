@@ -1,7 +1,6 @@
 # Notes du binôme
 
 **Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
 
 ## Répartition du travail
 
